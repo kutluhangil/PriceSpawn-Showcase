@@ -3,7 +3,7 @@
 <img src="docs/media/hero.svg" alt="PriceSpawn showcase — a game's Buy / Wait card flips to BUY as the price drops to its all-time low" width="100%">
 
 <p>
-  <a href="https://pricespawn.vercel.app/"><img alt="Live" src="https://img.shields.io/badge/live-find%20the%20cheapest-ff3d5a?style=for-the-badge&labelColor=5a1f2e"></a>
+  <a href="https://pricespawn.kutluhangil.dev/"><img alt="Live" src="https://img.shields.io/badge/live-find%20the%20cheapest-ff3d5a?style=for-the-badge&labelColor=5a1f2e"></a>
   <img alt="Stores" src="https://img.shields.io/badge/stores-8-ffc23d?style=for-the-badge&labelColor=5a1f2e">
   <img alt="Games" src="https://img.shields.io/badge/games-140%2C000%2B-3de0ff?style=for-the-badge&labelColor=5a1f2e">
   <img alt="Account" src="https://img.shields.io/badge/account-not%20needed-ff3d5a?style=for-the-badge&labelColor=5a1f2e">
@@ -12,7 +12,7 @@
 <p><em>Real Turkish lira prices for every game, across every digital store, side by side.<br>
 This repository is the public showcase; the source code is kept private.</em></p>
 
-<a href="https://pricespawn.vercel.app/"><img src="docs/screenshots/home-dark.png" alt="The PriceSpawn home page in dark mode" width="100%"></a>
+<a href="https://pricespawn.kutluhangil.dev/"><img src="docs/screenshots/home-dark.png" alt="The PriceSpawn home page in dark mode" width="100%"></a>
 
 </div>
 
@@ -128,14 +128,15 @@ flowchart LR
   JOBS --> DB[(Neon Postgres)]
   CRON --> DB
   RSS[Gaming news RSS] --> APP
-  DB --> APP[Next.js on Vercel]
+  DB --> APP[Next.js site · home server]
+  DB --> API[API · Vercel]
   APP --> WEB[Web · PWA]
-  APP --> PUSH[Web push · email]
-  APP --> EXT[Browser extension]
-  APP --> API[Mobile API]
+  API --> PUSH[Web push · email]
+  API --> EXT[Browser extension]
+  API --> MOB[Mobile apps]
 ```
 
-Built with Next.js (App Router), Neon Postgres and IsThereAnyDeal data, deployed on Vercel. The heavy nightly price runs (catalogue refresh, PlayStation prices, new-game import, a weekly Steam data pass) run in Docker on a home server; lighter jobs such as subscriptions, alerts and the weekly digest stay on Vercel cron. A versioned JSON API serves the native iOS and Android apps that are in development. Two languages (TR / EN), installable as a PWA.
+Built with Next.js (App Router), Neon Postgres and IsThereAnyDeal data. The site and the heavy nightly price runs (catalogue refresh, PlayStation prices, new-game import, a weekly Steam data pass) run in Docker on a home server behind a Cloudflare Tunnel; Vercel keeps the API for the browser extension and the apps, plus lighter jobs such as subscriptions, alerts and the weekly digest. A versioned JSON API serves the native iOS and Android apps that are in development. Two languages (TR / EN), installable as a PWA.
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
@@ -163,7 +164,7 @@ Built with Next.js (App Router), Neon Postgres and IsThereAnyDeal data, deployed
 
 ## Türkçe özet
 
-**PriceSpawn**, bir oyunun Türkiye'deki sekiz dijital mağazadaki (Steam, Epic, GOG, Xbox, PlayStation, Ubisoft, EA App, Humble) gerçek TL fiyatını tek sayfada karşılaştıran bir fiyat takip sitesi; katalogda 140.000'den fazla oyun var. Her oyun sayfasında tarihî en düşük fiyata göre "Al / Bekle" önerisi, ana hikâyenin saat başı maliyeti, bir sonraki indirim tahmini, Türkçe dil desteği, Steam Deck uyumu ve anlık oyuncu sayısı yer alıyor. 2–3 oyunu yan yana karşılaştırma, keşif kuyruğu, büyük çıkışlar için temalı vitrinler, çıkış takvimi, haber şeridi, paketler, ücretsiz oyunlar, abonelik değeri, Steam kütüphanesi içe aktarma ve hesapsız fiyat alarmı da var. Gece fiyat işleri ev sunucusunda çalışıyor, hiçbir fiyat uydurma değil. Bu depo sitenin vitrini; kaynak kod gizli.
+**PriceSpawn**, bir oyunun Türkiye'deki sekiz dijital mağazadaki (Steam, Epic, GOG, Xbox, PlayStation, Ubisoft, EA App, Humble) gerçek TL fiyatını tek sayfada karşılaştıran bir fiyat takip sitesi; katalogda 140.000'den fazla oyun var. Her oyun sayfasında tarihî en düşük fiyata göre "Al / Bekle" önerisi, ana hikâyenin saat başı maliyeti, bir sonraki indirim tahmini, Türkçe dil desteği, Steam Deck uyumu ve anlık oyuncu sayısı yer alıyor. 2–3 oyunu yan yana karşılaştırma, keşif kuyruğu, büyük çıkışlar için temalı vitrinler, çıkış takvimi, haber şeridi, paketler, ücretsiz oyunlar, abonelik değeri, Steam kütüphanesi içe aktarma ve hesapsız fiyat alarmı da var. Site ve gece fiyat işleri ev sunucusunda çalışıyor, hiçbir fiyat uydurma değil. Bu depo sitenin vitrini; kaynak kod gizli.
 
 <div align="center">
 <br>
